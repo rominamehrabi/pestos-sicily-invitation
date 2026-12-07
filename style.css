@@ -1,0 +1,318 @@
+
+/* GENERAL SETTINGS */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    padding: 35px 15px;
+
+    background:
+        radial-gradient(circle at 10% 15%, #ffdce8 0 3%, transparent 20%),
+        radial-gradient(circle at 90% 85%, #f8d4e2 0 4%, transparent 22%),
+        #fff4f5;
+
+    font-family: "Trebuchet MS", sans-serif;
+    color: #70505c;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    overflow-x: hidden;
+}
+
+/* MAIN INVITATION CARD */
+
+.invitation {
+    position: relative;
+
+    width: 100%;
+    max-width: 490px;
+    padding: 35px 25px;
+
+    background: #fffaf7;
+    border: 3px solid #f4c2d2;
+    border-radius: 30px;
+
+    text-align: center;
+
+    box-shadow:
+        0 15px 40px #dca9b433,
+        inset 0 0 0 6px #fff0f3;
+}
+
+/* LITTLE DECORATIONS */
+
+.invitation::before {
+    content: "🎀  ✨  🥕  ✨  🎀";
+    display: block;
+    font-size: 19px;
+    margin-bottom: 15px;
+}
+
+.invitation::after {
+    content: "🐾  ❄️  🐰  ❄️  🐾";
+    display: block;
+    font-size: 18px;
+    margin-top: 25px;
+}
+
+/* HEADINGS */
+
+.eyebrow {
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: #c77d98;
+    font-weight: bold;
+}
+
+h1 {
+    font-family: Georgia, serif;
+    font-size: 34px;
+    color: #c16f8c;
+    margin-bottom: 20px;
+}
+
+h2 {
+    font-family: Georgia, serif;
+    font-size: 22px;
+    color: #b96d88;
+}
+
+/* PESTO'S PHOTO */
+
+.pesto-photo {
+    width: 75%;
+    max-width: 285px;
+    height: 300px;
+
+    object-fit: cover;
+    object-position: center;
+
+    background: white;
+    padding: 10px 10px 25px;
+
+    border: 1px solid #f5dce4;
+
+    box-shadow: 0 7px 20px #00000018;
+
+    transform: rotate(-3deg);
+
+    margin: 15px 0 25px;
+
+    transition: transform 0.3s ease;
+}
+
+.pesto-photo:hover {
+    transform: rotate(2deg) scale(1.04);
+}
+
+/* SPEECH BUBBLE */
+
+.speech-bubble {
+    position: relative;
+
+    background: #fde8ef;
+    border: 2px solid #f5cbd9;
+    border-radius: 25px;
+
+    padding: 22px;
+    margin: 10px 0 30px;
+
+    line-height: 1.8;
+}
+
+.speech-bubble::before {
+    content: "♡";
+    position: absolute;
+    top: -17px;
+    right: 20px;
+
+    background: #fde8ef;
+    color: #d78da6;
+
+    font-size: 27px;
+    padding: 0 8px;
+}
+
+.speech-bubble h2 {
+    color: #b65f80;
+}
+
+/* BUTTONS */
+
+.buttons {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+
+    margin-top: 22px;
+    min-height: 55px;
+}
+
+button {
+    border: none;
+    border-radius: 30px;
+
+    padding: 14px 23px;
+
+    font-size: 15px;
+    font-weight: bold;
+    font-family: inherit;
+
+    cursor: pointer;
+
+    transition: all 0.25s ease;
+}
+
+#yesBtn {
+    background: #e99ab5;
+    color: white;
+
+    box-shadow: 0 5px 12px #e99ab555;
+}
+
+#yesBtn:hover {
+    background: #d97e9f;
+    transform: scale(1.08);
+}
+
+#noBtn {
+    background: #f5e1e8;
+    color: #936477;
+}
+
+#noBtn:hover {
+    background: #efd0dc;
+}
+
+/* RESPONSES */
+
+#response {
+    margin-top: 25px;
+    color: #bc6e8d;
+    font-weight: bold;
+    line-height: 1.6;
+}
+
+/* LITTLE SCREEN FRIENDLY */
+
+@media (max-width: 400px) {
+
+    .invitation {
+        padding: 25px 16px;
+    }
+
+    h1 {
+        font-size: 28px;
+    }
+
+    .pesto-photo {
+        height: 260px;
+    }
+
+}
+
+/* GENTLE ANIMATION */
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-5px);
+    }
+}
+
+.eyebrow {
+    animation: float 3s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+
+/* FLOATING CHRISTMAS DECORATIONS */
+
+.floating-decorations {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 0;
+}
+
+.floating-decorations span {
+    position: absolute;
+    top: -40px;
+    animation: snowfall linear infinite;
+    opacity: 0.7;
+}
+
+.floating-decorations span:nth-child(1) {
+    left: 8%;
+    animation-duration: 9s;
+}
+
+.floating-decorations span:nth-child(2) {
+    left: 22%;
+    animation-duration: 12s;
+    animation-delay: 2s;
+}
+
+.floating-decorations span:nth-child(3) {
+    left: 40%;
+    animation-duration: 10s;
+    animation-delay: 4s;
+}
+
+.floating-decorations span:nth-child(4) {
+    left: 58%;
+    animation-duration: 13s;
+    animation-delay: 1s;
+}
+
+.floating-decorations span:nth-child(5) {
+    left: 72%;
+    animation-duration: 11s;
+    animation-delay: 3s;
+}
+
+.floating-decorations span:nth-child(6) {
+    left: 85%;
+    animation-duration: 14s;
+    animation-delay: 5s;
+}
+
+.floating-decorations span:nth-child(7) {
+    left: 95%;
+    animation-duration: 10s;
+    animation-delay: 2s;
+}
+
+.floating-decorations span:nth-child(8) {
+    left: 30%;
+    animation-duration: 15s;
+    animation-delay: 6s;
+}
+
+@keyframes snowfall {
+    0% {
+        transform: translateY(-40px) rotate(0deg);
+    }
+
+    100% {
+        transform: translateY(110vh) rotate(360deg);
+    }
+}
